@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "apps/web/dist/client",
+  "redirects": [
+    {
+      "source": "/download/AlgoKivu.apk",
+      "destination": "https://github.com/babekaja/AlgoKivu/releases/latest/download/AlgoKivu.apk",
+      "permanent": false
+    }
+  ]
+}
