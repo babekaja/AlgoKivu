@@ -16,6 +16,12 @@
     "experiments": {
       "autolinkingModuleResolution": true
     },
-    "platforms": ["android", "ios"]
+    "platforms": ["android", "ios"],
+    "extra": {
+      "eas": {
+        "projectId": "e171429a-c18e-4f4c-ba92-288fd4761067"
+      }
+    },
+    "owner": "bugugu"
   }
 }
