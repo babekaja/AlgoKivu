@@ -5,3 +5,5 @@ qa-screens/
 .env*
 *.log
 .DS_Store
+.android-signing/
+credentials.json

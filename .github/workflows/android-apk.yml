@@ -1,0 +1,51 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate Android project with Expo
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install
+      - name: Build release APK
+        working-directory: apps/mobile/android
+        run: ./gradlew :app:assembleRelease --no-daemon
+      - name: Sign and verify release APK
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.ANDROID_SIGNING_KEYSTORE }}
+          SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+        run: |
+          umask 077
+          keystore="$RUNNER_TEMP/algokivu.p12"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$SIGNING_KEYSTORE" | base64 --decode > "$keystore"
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          unsigned_apk=$(find apps/mobile/android/app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f)
+          test -f "$unsigned_apk"
+          "$apksigner" sign --ks "$keystore" --ks-key-alias algokivu --ks-pass env:SIGNING_PASSWORD --key-pass env:SIGNING_PASSWORD --out AlgoKivu.apk "$unsigned_apk"
+          "$apksigner" verify --verbose --print-certs AlgoKivu.apk
+          sha256sum AlgoKivu.apk > AlgoKivu.apk.sha256
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p 'require("./apps/mobile/app.json").expo.version')"
+          gh release create "$tag" AlgoKivu.apk AlgoKivu.apk.sha256 --target "$GITHUB_SHA" --title "AlgoKivu $tag" --notes "APK Android autonome signé."
