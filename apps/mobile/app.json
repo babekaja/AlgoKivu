@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "AlgoKivu",
+    "slug": "algokivu",
+    "version": "3.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.algokivu.app"
+    },
+    "android": {
+      "package": "org.algokivu.app"
+    },
+    "experiments": {
+      "autolinkingModuleResolution": true
+    },
+    "platforms": ["android", "ios"]
+  }
+}

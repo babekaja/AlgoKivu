@@ -1,0 +1,11 @@
+{
+  "incremente": "Regarde ce qu’il y a à droite de la flèche. Reprends le score que tu viens de lire, puis ajoute trois.",
+  "echange": "Imagine que tu veux échanger deux verres pleins. Il te faut un verre vide. Ici, la variable temporaire joue ce rôle.",
+  "seuil": "Essaie avec une note de dix, pile. Elle doit être acceptée. Ton signe de comparaison laisse-t-il passer l’égalité ?",
+  "intervalle": "Prends une température trop basse. Elle respecte peut-être la borne haute, mais pas la borne basse. Il faut respecter les deux.",
+  "tantque": "Essaie en partant de zéro. Rien ne devrait s’afficher. Puis pars de trois : le compteur doit se rapprocher de zéro à chaque tour.",
+  "dernier": "Compte les cases en partant de zéro : zéro, un, deux. Dans ce tableau de trois cases, quel est le dernier indice ?",
+  "selection": "Repère la plus petite valeur dans la partie qui reste à trier. Garde sa position, puis fais l’échange une fois la recherche terminée.",
+  "fonction": "Regarde les deux noms dans les parenthèses. Ce sont les valeurs que la fonction reçoit. Retourne le résultat ; le programme se charge de l’afficher.",
+  "panier": "Essaie avec un budget juste égal au total. Ça doit passer. Si le total lui-même est incorrect, reprends d’abord l’addition des prix."
+}

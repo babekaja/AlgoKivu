@@ -1,0 +1,10 @@
+{
+  "name": "@algokivu/game",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./feedback-explanations.json": "./src/feedback-explanations.json",
+    "./*": "./src/*.js"
+  }
+}

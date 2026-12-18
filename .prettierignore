@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.expo/
+qa-screens/
+.env*
+*.log
+.DS_Store
+package-lock.json
+packages/media/native.cjs

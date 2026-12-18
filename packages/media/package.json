@@ -1,0 +1,9 @@
+{
+  "name": "@algokivu/media",
+  "version": "3.0.0",
+  "private": true,
+  "exports": {
+    "./artwork.json": "./artwork.json",
+    "./native": "./native.cjs"
+  }
+}

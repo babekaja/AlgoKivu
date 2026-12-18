@@ -1,0 +1,23 @@
+{
+  "name": "@algokivu/mobile",
+  "version": "3.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start --go",
+    "export": "expo export --platform all",
+    "doctor": "npx --yes expo-doctor"
+  },
+  "dependencies": {
+    "@algokivu/game": "3.0.0",
+    "@algokivu/media": "3.0.0",
+    "expo": "~58.1.4",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo-image": "~58.0.19",
+    "expo-audio": "~58.0.12",
+    "expo-status-bar": "~58.0.6",
+    "react-native-safe-area-context": "~5.11.1"
+  }
+}
