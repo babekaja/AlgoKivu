@@ -2,6 +2,9 @@
 
 Jeu d’initiation à l’algorithmique en français. Le projet contient une application React pour le navigateur et une application React Native pour Android et iOS. Les deux utilisent le même cours et le même moteur de pseudo-code.
 
+- [Jouer sur le Web](https://algokivu.vercel.app/)
+- [Télécharger l’APK Android signé](https://algokivu.vercel.app/download/AlgoKivu.apk)
+
 ## Démarrer
 
 Prérequis : Node.js 22 LTS (22.13 au minimum) ou Node.js 24 LTS, npm, et Expo Go compatible avec le SDK 58 sur le téléphone. Il n’y a ni compte, ni serveur de données, ni clé à configurer.
